@@ -1,0 +1,64 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Salaries Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Data Science Salaries Dashboard</h1>
+        <div class="stats">
+            <p><strong>Average Salary:</strong> ${{ avg_salary }}</p>
+            <p><strong>Max Salary:</strong> ${{ max_salary }}</p>
+            <p><strong>Min Salary:</strong> ${{ min_salary }}</p>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="salaryChart" width="300" height="200"></canvas>
+        </div>
+
+        <button onclick="window.location.href='/analysis'">Go to Job Analysis</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = {{ labels|safe }};
+        const values = {{ values|safe }};
+
+        const ctx = document.getElementById('salaryChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Salary Distribution',
+                    data: values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+    <footer style="background-color: #1a1a2e; color: white; text-align: center; padding: 10px; margin-top: 20px;">
+        Project by S U SHASHANK
+    </footer>
+</body>
+</html>
